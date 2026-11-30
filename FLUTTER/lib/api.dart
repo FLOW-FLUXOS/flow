@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
-// Endereço da API. No emulador Android, 10.0.2.2 significa "o localhost do meu PC".
-// (O gateway do Docker responde na porta 8000.)
-const String baseUrl = 'http://10.0.2.2:8000/api/v1';
+// Endereço da API (o gateway do Docker responde na porta 8000).
+// - Rodando no Chrome (flutter run -d chrome): localhost é o próprio PC.
+// - No emulador Android, 10.0.2.2 significa "o localhost do meu PC".
+final String baseUrl = kIsWeb ? 'http://localhost:8000/api/v1' : 'http://10.0.2.2:8000/api/v1';
 
 /// Erro com uma mensagem pronta para mostrar ao usuário.
 class ApiErro implements Exception {
